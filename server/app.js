@@ -6,6 +6,7 @@ import { query } from './db.js';
 import { catalogRouter } from './routes/catalog.js';
 import { studentsRouter } from './routes/students.js';
 import { enrollmentsRouter } from './routes/enrollments.js';
+import { batchRouter } from './routes/batch.js';
 
 export function createApp() {
   const app = express();
@@ -20,6 +21,7 @@ export function createApp() {
   app.use('/api', catalogRouter);
   app.use('/api/students', studentsRouter);
   app.use('/api/enrollments', enrollmentsRouter);
+  app.use('/api/batch', batchRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));
 

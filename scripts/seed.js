@@ -15,9 +15,11 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { withTransaction, closePool } from '../server/db.js';
+import { runEndOfTerm } from '../server/batch/endOfTerm.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OPERATOR = 'data-conversion';
+const HISTORICAL_BATCH_TERMS = ['2025S1', '2025S2', '2026S1'];
 
 // ---------------------------------------------------------------------------
 // Deterministic randomness
@@ -406,6 +408,13 @@ export async function seed({ log = console.log } = {}) {
     },
     { operator: OPERATOR },
   );
+
+  // Historical standings: run the end-of-term process for the earlier terms.
+  // 2026S2 is left unprocessed so the batch can be demonstrated on it.
+  for (const termCode of HISTORICAL_BATCH_TERMS) {
+    const run = await runEndOfTerm({ termCode, triggeredBy: OPERATOR });
+    if (run.status !== 'Success') throw new Error(`Seed batch for ${termCode} failed: ${run.error_message}`);
+  }
 
   log(`Seeded ${counts.students} students, ${counts.sections} sections, ${counts.enrollments} enrollments, ${counts.grades} grades.`);
   return counts;
