@@ -9,7 +9,7 @@ batch process** that calculates averages and academic standing, and **operationa
 export. It is modelled on the patterns used by enterprise ERP student systems such as PeopleSoft Campus
 Solutions, built here with PostgreSQL, Node.js/Express and React.
 
-**Live demo:** _link added once deployed_ &nbsp;·&nbsp; **Stack:** PostgreSQL · Node.js + Express · React (Vite) · Vitest · Vercel + Neon
+**Live demo:** [student-records-system-one.vercel.app](https://student-records-system-one.vercel.app) &nbsp;·&nbsp; **Stack:** PostgreSQL · Node.js + Express · React (Vite) · Vitest · Vercel + Neon
 
 ![Enrollment rejected with two broken rules shown inline](docs/screenshots/03-enroll-rule-error.png)
 
