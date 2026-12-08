@@ -1,0 +1,32 @@
+{
+  "name": "student-records-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student administration system (enrollment rules, effective-dated catalogue, audit trail, end-of-term batch, reports) on PostgreSQL + Node.js + React.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --env-file-if-exists=.env --watch server/server.js",
+    "dev:web": "npm --prefix web run dev",
+    "start": "node --env-file-if-exists=.env server/server.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "db:reset": "node --env-file-if-exists=.env scripts/migrate.js --reset && node --env-file-if-exists=.env scripts/seed.js",
+    "batch:end-of-term": "node --env-file-if-exists=.env scripts/batch-end-of-term.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "build": "npm --prefix web ci && npm --prefix web run build"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
