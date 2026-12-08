@@ -273,7 +273,9 @@ function generate({ terms, creditsByTermCourse, prereqs }) {
           student_id: st.student_id,
           section_id: section.section_id,
           status: 'Enrolled',
-          enrolled_at: `${addDays(term.enrollment_open_date, randInt(0, 40))}T09:${String(randInt(0, 59)).padStart(2, '0')}:00+02:00`,
+          // Registered in the first two weeks of the window (always in the past,
+          // so an enrollment is never dated after a later drop).
+          enrolled_at: `${addDays(term.enrollment_open_date, randInt(0, 14))}T09:${String(randInt(0, 59)).padStart(2, '0')}:00+02:00`,
           dropped_at: null,
         };
         enrollments.push(enrollment);
