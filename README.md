@@ -9,7 +9,7 @@ batch process** that calculates averages and academic standing, and **operationa
 export. It is modelled on the patterns used by enterprise ERP student systems such as PeopleSoft Campus
 Solutions, built here with PostgreSQL, Node.js/Express and React.
 
-**Live demo:** LIVE_DEMO_URL &nbsp;·&nbsp; **Stack:** PostgreSQL · Node.js + Express · React (Vite) · Vitest · Vercel + Neon
+**Live demo:** _link added once deployed_ &nbsp;·&nbsp; **Stack:** PostgreSQL · Node.js + Express · React (Vite) · Vitest · Vercel + Neon
 
 ![Enrollment rejected with two broken rules shown inline](docs/screenshots/03-enroll-rule-error.png)
 
@@ -360,7 +360,8 @@ are skipped. GitHub Actions runs the full suite against PostgreSQL 17 on every p
 The live demo runs on **Vercel** (React build + the Express API as one serverless function) with a **Neon**
 PostgreSQL database.
 
-1. Create a Neon project and copy its **pooled** connection string.
+1. Create a Neon project (region: AWS Europe Central, Frankfurt, to sit next to the `fra1` function region set in
+   `vercel.json`) and copy its **pooled** connection string.
 2. Build and seed the database from your machine:
    `DATABASE_URL="postgres://…" npm run db:migrate && DATABASE_URL="postgres://…" npm run db:seed`
 3. Import the GitHub repository in Vercel and add the environment variables `DATABASE_URL` (the Neon string) and,
